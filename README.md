@@ -2,7 +2,9 @@
 > top of the upstream release `ctap-hid-fido2-v3.6.1`: the `hmac-secret` output,
 > the PIN/UV shared secret and the reply that carries them are wiped from memory
 > before it is freed, and `numberOfCredentials` is bounded (its upper bound
-> applies when an allow list is given). The caller wipes each returned
+> applies when an allow list is given). With an allow list of one, which is how
+> Knot calls it, no later assertion is asked for, so wiping the list when a later
+> one fails changes nothing for Knot. The caller wipes each returned
 > `Assertion` with `zeroize()`. `get_assertion_command::create_payload` now
 > borrows its `hmac_ext` argument. The patch exists until an
 > upstream release does the same. Use it pinned by full commit id. The default
