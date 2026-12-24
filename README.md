@@ -1,3 +1,10 @@
+> **About this fork.** Branch `knot-3951-wipe-secrets` carries a small patch on
+> top of the upstream release `ctap-hid-fido2-v3.6.1`: the `hmac-secret` output,
+> the PIN/UV shared secret and the reply that carries them are wiped from memory
+> before it is freed, and `numberOfCredentials` is bounded. It exists until an
+> upstream release does the same. Use it pinned by full commit id. The default
+> branch is upstream's, unchanged.
+
 ![license](https://img.shields.io/github/license/gebogebogebo/ctap-hid-fido2)
 ![macOS](https://img.shields.io/badge/macOS-Supported-orange)
 ![Windows](https://img.shields.io/badge/Windows-Supported-orange)
