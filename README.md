@@ -6,7 +6,10 @@
 > Knot calls it, no later assertion is asked for, so wiping the list when a later
 > one fails changes nothing for Knot. The caller wipes each returned
 > `Assertion` with `zeroize()`. `get_assertion_command::create_payload` now
-> borrows its `hmac_ext` argument. The patch exists until an
+> borrows its `hmac_ext` argument. Not covered: copies on the stack; the encrypted
+> reply when its CBOR is malformed or non-canonical (refused or accepted) or
+> repeats a field; and the reply when raw tracing (`enable_log`) is on, which
+> prints it. The patch exists until an
 > upstream release does the same. Use it pinned by full commit id. The default
 > branch is upstream's, unchanged.
 
